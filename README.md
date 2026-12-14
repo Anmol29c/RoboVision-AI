@@ -1,57 +1,56 @@
 # RoboVision AI
 
-> Real-time camera-based object detection using OpenCV and Ultralytics YOLO.
+> YOLO-based computer vision with a local webcam app and a browser image-detection demo.
 
-RoboVision AI is a local computer-vision prototype. It opens a webcam, runs a YOLO model on each frame, and displays annotated detections. The current committed implementation is object detection; gesture and body-pose recognition should only be described as supported once those model pipelines are included in the repository.
+RoboVision AI is a student computer-vision prototype built with Python, OpenCV, and Ultralytics YOLO.
 
-## Current pipeline
+## Browser demo
+
+A Streamlit demo is included for image uploads. It runs YOLOv8 Nano inference on the server CPU, displays annotated detections, and reports class confidence. Uploaded images are processed in memory and are not intentionally persisted.
+
+- **Hosted demo:** deployment in progress
+- **Local browser demo:** `streamlit run web_demo.py`
+
+The hosted service uses a free CPU instance and may sleep when idle. First request can be slow. Do not upload private, sensitive, or identifying images.
+
+## Desktop webcam app
+
+The desktop application opens a local webcam, runs YOLO inference frame by frame, and displays annotated detections.
 
 ```text
-Webcam
-  ↓
-OpenCV frame capture
-  ↓
-Ultralytics YOLO inference
-  ↓
-Confidence threshold
-  ↓
-Annotated live preview
+Webcam → OpenCV capture → YOLO inference → Confidence filter → Annotated preview
 ```
 
-## Features
-
-- Live webcam capture with configurable resolution and camera index.
+Features:
+- Configurable camera index and capture resolution.
 - YOLO model loading from the repository root or a supplied model path.
 - Configurable confidence threshold.
-- Safe camera/window cleanup when the loop exits or raises an error.
+- Safe camera/window cleanup on exit or errors.
 - Clear error when the selected camera cannot be opened.
 
 ## Technology
 
-- Python
-- OpenCV
-- Ultralytics YOLO
-- NumPy (dependency of the vision stack)
+- Python 3.10 or 3.11
+- OpenCV / OpenCV Headless
+- Ultralytics YOLOv8 Nano
+- Streamlit
+- NumPy and Pillow
 
 ## Repository layout
 
 ```text
+web_demo.py
 src/
 ├── main.py
 ├── config.py
-├── camera/
-│   └── camera.py
-├── detection/
-│   └── detector.py
-└── utils/
-    └── logger.py
+├── camera/camera.py
+├── detection/detector.py
+└── utils/logger.py
 yolov8n.pt
 requirements.txt
 ```
 
 ## Run locally
-
-Python 3.10 or 3.11 is recommended.
 
 ```bash
 git clone https://github.com/Anmol29c/RoboVision-AI.git
@@ -59,25 +58,32 @@ cd RoboVision-AI
 python -m venv .venv
 ```
 
-Activate the environment:
+Activate the environment, then install dependencies:
 
 ```bash
 # Windows PowerShell
-.venv\Scripts\Activate.ps1
+.venv\\Scripts\\Activate.ps1
 
 # macOS / Linux
 source .venv/bin/activate
-```
 
-Install dependencies and start the camera:
-
-```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
+```
+
+Start the browser demo:
+
+```bash
+streamlit run web_demo.py
+```
+
+Start the desktop webcam app:
+
+```bash
 python src/main.py
 ```
 
-Press `q` in the preview window to exit. If the default camera is unavailable, change `CAMERA_INDEX` in `src/config.py`.
+Press `q` in the desktop preview window to exit.
 
 ## Configuration
 
@@ -93,10 +99,11 @@ Edit `src/config.py`:
 
 ## Limitations
 
-- This repository currently commits a YOLO object-detection pipeline. It does not yet contain a complete gesture classifier or pose-action classifier.
-- A camera and a working desktop display are required.
-- Detection speed and quality depend on hardware, lighting, camera quality, and model choice.
-- No accuracy or FPS benchmark is claimed until a repeatable evaluation script and test dataset are published.
+- The committed model pipeline is YOLO object detection. A complete gesture classifier or pose-action classifier is not included yet.
+- The hosted demo is image-upload based; it cannot access a visitor's local webcam directly.
+- The hosted CPU service may have cold starts and limited inference speed.
+- Detection quality depends on image quality, lighting, camera, and model choice.
+- No accuracy or FPS benchmark is claimed without a repeatable evaluation dataset.
 
 ## Roadmap
 
