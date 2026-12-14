@@ -1,137 +1,110 @@
-# 🤖 RoboVision AI
+# RoboVision AI
 
-> **Real-time computer-vision perception system for gesture and pose recognition.**
+> Real-time camera-based object detection using OpenCV and Ultralytics YOLO.
 
-## 🎯 Overview
+RoboVision AI is a local computer-vision prototype. It opens a webcam, runs a YOLO model on each frame, and displays annotated detections. The current committed implementation is object detection; gesture and body-pose recognition should only be described as supported once those model pipelines are included in the repository.
 
-RoboVision AI explores real-time visual perception using camera input, hand/body landmarks, and machine-learning classification. The project is designed around the idea of translating visual gestures into machine-readable actions.
+## Current pipeline
 
 ```text
-Camera Input
-     ↓
-OpenCV / MediaPipe
-     ↓
-Hand + Pose Landmarks
-     ↓
-Gesture Classifier
-     ↓
-Prediction + Confidence
+Webcam
+  ↓
+OpenCV frame capture
+  ↓
+Ultralytics YOLO inference
+  ↓
+Confidence threshold
+  ↓
+Annotated live preview
 ```
 
-## ✨ Highlights
+## Features
 
-- 🖐️ Hand gesture recognition
-- 🧍 Body-pose recognition
-- 🎯 Landmark-based feature extraction
-- ⚡ Real-time computer-vision workflow
-- 🧠 PyTorch-based classification layer
-- 📊 Confidence-aware predictions
-- 🧩 Architecture suitable for accessibility and interactive applications
+- Live webcam capture with configurable resolution and camera index.
+- YOLO model loading from the repository root or a supplied model path.
+- Configurable confidence threshold.
+- Safe camera/window cleanup when the loop exits or raises an error.
+- Clear error when the selected camera cannot be opened.
 
-## 🛠️ Technology
+## Technology
 
-| Area | Technology |
+- Python
+- OpenCV
+- Ultralytics YOLO
+- NumPy (dependency of the vision stack)
+
+## Repository layout
+
+```text
+src/
+├── main.py
+├── config.py
+├── camera/
+│   └── camera.py
+├── detection/
+│   └── detector.py
+└── utils/
+    └── logger.py
+yolov8n.pt
+requirements.txt
+```
+
+## Run locally
+
+Python 3.10 or 3.11 is recommended.
+
+```bash
+git clone https://github.com/Anmol29c/RoboVision-AI.git
+cd RoboVision-AI
+python -m venv .venv
+```
+
+Activate the environment:
+
+```bash
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+
+# macOS / Linux
+source .venv/bin/activate
+```
+
+Install dependencies and start the camera:
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python src/main.py
+```
+
+Press `q` in the preview window to exit. If the default camera is unavailable, change `CAMERA_INDEX` in `src/config.py`.
+
+## Configuration
+
+Edit `src/config.py`:
+
+| Setting | Purpose |
 |---|---|
-| Language | Python |
-| Computer Vision | OpenCV |
-| Landmark Detection | MediaPipe |
-| ML | PyTorch |
-| Frontend / Web | React / Next.js (project components) |
-| Version Control | Git + GitHub |
+| `CAMERA_INDEX` | Webcam device index |
+| `FRAME_WIDTH`, `FRAME_HEIGHT` | Requested capture resolution |
+| `YOLO_MODEL` | Model filename/path |
+| `CONFIDENCE_THRESHOLD` | Minimum detection confidence |
+| `WINDOW_NAME` | Preview window title |
 
-## 🧠 Model Concept
+## Limitations
 
-The gesture pipeline uses hand landmarks as model features. A hand contains **21 landmarks**, each represented with x/y/z coordinates, producing a 63-feature representation for classification.
+- This repository currently commits a YOLO object-detection pipeline. It does not yet contain a complete gesture classifier or pose-action classifier.
+- A camera and a working desktop display are required.
+- Detection speed and quality depend on hardware, lighting, camera quality, and model choice.
+- No accuracy or FPS benchmark is claimed until a repeatable evaluation script and test dataset are published.
 
-The project documentation describes a classifier architecture of:
+## Roadmap
 
-```text
-63 → 128 → 64 → 32 → 10
-```
+- [ ] Add a repeatable benchmark and evaluation dataset.
+- [ ] Add gesture and pose recognition modules with documented training/evaluation.
+- [ ] Add configurable class filters and detection logging.
+- [ ] Add a lightweight desktop control panel.
 
-This provides a compact path from landmark coordinates to gesture classes.
+## Author
 
-## 🖐️ Example Gesture Classes
-
-The documented project supports examples such as:
-
-- Peace
-- Thumbs Up / Down
-- OK
-- Fist
-- Open Hand
-- Rock
-- Paper
-- Scissors
-- Pointing
-
-Body-pose examples include standing, sitting, jumping, lying, and bending.
-
-## 🚀 Local Setup
-
-### Prerequisites
-
-- Python 3.9+
-- Node.js 18+ (for the web components)
-- Git
-
-### Backend
-
-```bash
-cd backend
-python -m venv venv
-```
-
-**Windows:**
-
-```bash
-venv\Scripts\activate
-```
-
-Then install dependencies and start the backend according to the repository's current backend entry point.
-
-### Frontend
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-## 📊 Documented Performance Targets
-
-The project documentation reports target/observed figures including **30+ FPS** real-time processing, **<200 ms CPU latency**, and high recognition accuracy under suitable conditions. These figures depend on hardware, lighting, camera quality, and the evaluation setup.
-
-## 💡 Applications
-
-- ♿ Accessibility and hands-free interfaces
-- 🎮 Gesture-based interaction
-- 🎓 Interactive education
-- 🕹️ Experimental game controls
-- 🧪 Computer-vision research and prototyping
-
-## 🗺️ Roadmap
-
-- [x] Hand gesture detection
-- [x] Body pose detection
-- [x] Real-time processing workflow
-- [ ] Custom gesture recording
-- [ ] Custom model training UI
-- [ ] Mobile implementation
-- [ ] GPU optimization
-- [ ] Production web deployment
-
-## ⚠️ Limitations
-
-Recognition can be affected by lighting, camera quality, occlusion, partially visible hands, and available compute resources.
-
-## 👨‍💻 Author
-
-**Anmol Chaturvedi**  
-AI/ML Developer • Computer Vision • Full-Stack Builder
-
-[GitHub](https://github.com/Anmol29c) • [LinkedIn](https://www.linkedin.com/in/anmol-chaturvedi-a911b5413/)
-
----
-
-⭐ If you find the project useful, consider starring the repository.
+**Anmol Chaturvedi** · [GitHub](https://github.com/Anmol29c) · [LinkedIn](https://www.linkedin.com/in/anmol-chaturvedi-a911b5413/)
